@@ -1,0 +1,11 @@
+target/
+tools/
+ck-output/
+.idea/
+*.iml
+*.class
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db

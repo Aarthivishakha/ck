@@ -1,0 +1,7 @@
+Technique,Classification,Metric,CK_Column,Demo_Class,How_Satisfied
+Cyclomatic Complexity,Static Analysis Metric,Execution Path Integrity,wmc,ExecutionPathIntegrity,Branching if/else-if/switch/loops create enumerable execution paths counted by CK WMC
+Cyclomatic Complexity,Decision Coverage,Decision Outcome Verification,wmc,DecisionOutcomeVerification,Binary decisions contribute WMC; JUnit asserts true and false outcomes for each decision
+Cyclomatic Complexity,Condition Coverage,Logical Sub-expression Validation,wmc,LogicalSubExpressionValidation,Compound &&/||/! sub-expressions increase WMC; parameterized tests flip each clause
+Cyclomatic Complexity,Logic Coverage Metric,Total Logical Combinatorial Coverage,wmc,LogicalCombinatorialCoverage,4-flag truth table (16 combos) plus channel×priority×vip×retry matrix for full combinatorial coverage
+Cyclomatic Complexity,Maintainability Analysis,Technical Debt Impact,wmc;maxNestedBlocks,TechnicalDebtImpact,Intentionally high-WMC processOrder and deep nesting mark maintainability/technical debt hotspots
+Cyclomatic Complexity,Test Prioritization,QA Resource Allocation,wmc,QaResourceAllocation,Sort method.csv by WMC; suggestedQaHours maps complexity to QA effort
