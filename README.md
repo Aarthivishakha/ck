@@ -1,6 +1,6 @@
 # CK Cyclomatic Complexity Metrics Demo
 
-Single-branch Java repository designed so that [Maurício Aniche's CK](https://github.com/mauricioaniche/ck) static analysis tool can surface **all six Cyclomatic Complexity classifications** below via **WMC** (Weighted Methods per Class / McCabe complexity) and related method-level branch counts.
+Single-branch **100% Java** repository designed so that [Maurício Aniche's CK](https://github.com/mauricioaniche/ck) static analysis tool can surface **all six Cyclomatic Complexity classifications** via **WMC** (Weighted Methods per Class / McCabe complexity) and related method-level branch counts.
 
 | Technique | Classification | Metric | CK signal | Demo class |
 |-----------|----------------|--------|-----------|------------|
@@ -13,66 +13,45 @@ Single-branch Java repository designed so that [Maurício Aniche's CK](https://g
 
 **Rule satisfied:** this repository has **exactly one branch** (`main`).
 
-## How CK maps to these metrics
-
-CK does not emit six separate CSV columns for the table above. It computes **McCabe-style complexity as WMC**. This repo maps that single measurement onto the six *classifications*:
-
-1. **Execution Path Integrity** — number of independent paths ≈ WMC (static path inventory).
-2. **Decision Outcome Verification** — each decision contributes outcomes that tests must hit (see JUnit).
-3. **Logical Sub-expression Validation** — compound conditions increase WMC; tests vary each clause.
-4. **Total Logical Combinatorial Coverage** — flag/route matrices require 2ⁿ / product coverage.
-5. **Technical Debt Impact** — classes/methods with high WMC are debt hotspots.
-6. **QA Resource Allocation** — sort methods by WMC to assign test effort (`suggestedQaHours`).
-
-## Project layout
+## Project layout (Java only)
 
 ```
-src/main/java/com/ck/demo/metrics/   # one class per metric row (rich decision logic)
-src/test/java/com/ck/demo/metrics/   # decision / condition / combinatorial tests
-ck_metrics/                          # derives 6 metric scores from CK CSV output
-scripts/run-ck.ps1                   # download CK JAR + analyze src/main/java only
-scripts/run_ck_metrics.bat           # full metric pipeline (CK + score derivation)
-run.bat                              # one-click metric verification
-ck-output/                           # CSV results from run-ck.ps1
-reports/                             # ck_metrics.json after run_ck_metrics.bat
-ck/0/ck_metrics.json                 # platform gate artifact
+pom.xml
+src/main/java/com/ck/demo/metrics/   # one Java class per metric row
+src/test/java/com/ck/demo/metrics/   # JUnit decision / condition / combinatorial tests
+METRICS_MAP.csv                      # metric → class mapping reference
 ```
 
-## Run full metric pipeline (recommended)
+No Python, shell, or batch scripts are committed. CK is invoked as an external Java JAR through Maven.
 
-```powershell
-cd "c:\JAVA TOOL\CK"
-.\run.bat
+## Prerequisites
+
+- Java 17+
+- Maven 3.9+
+
+## Run unit tests
+
+```bash
+mvn test
 ```
 
-Expect `all_metrics_100 = true` and all six metrics at **100**.
+## Run CK analysis (downloads CK JAR via Maven)
 
-## Run CK only (no Maven / Python required)
-
-```powershell
-cd "c:\JAVA TOOL\CK"
-.\scripts\run-ck.ps1
+```bash
+mvn -Pck-only validate verify
 ```
 
-The script downloads `ck` (jar-with-dependencies) from Maven Central into `tools/`, analyzes `src`, and writes:
+CSV output is written to:
 
-- `ck-output/class.csv`
-- `ck-output/method.csv`
-- `ck-output/variable.csv` (if enabled)
+- `target/ck-output/class.csv`
+- `target/ck-output/method.csv`
 
-### Interpret results for QA prioritization
+## Clone
 
-```powershell
-Import-Csv .\ck-output\method.csv |
-  Sort-Object {[int]$_.wmc} -Descending |
-  Select-Object -First 15 class, method, wmc, maxNestedBlocks, loc
-```
-
-Expect `TechnicalDebtImpact.processOrder` and `QaResourceAllocation.allocate` near the top (highest WMC → allocate QA first).
-
-## Run unit tests (optional, needs Maven)
-
-```powershell
+```bash
+git clone https://github.com/Aarthivishakha/ck.git
+cd ck
+git checkout main
 mvn test
 ```
 

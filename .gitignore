@@ -3,6 +3,7 @@ tools/
 .tools/
 ck-output/
 reports/
+ck/
 .idea/
 *.iml
 *.class

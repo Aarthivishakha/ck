@@ -17,6 +17,9 @@
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <junit.version>5.10.2</junit.version>
+    <ck.version>0.7.0</ck.version>
+    <ck.output.dir>${project.build.directory}/ck-output/</ck.output.dir>
+    <ck.source.dir>${project.basedir}/src/main/java</ck.source.dir>
   </properties>
 
   <dependencies>
@@ -43,4 +46,66 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <profile>
+      <id>ck-only</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-dependency-plugin</artifactId>
+            <version>3.6.1</version>
+            <executions>
+              <execution>
+                <id>download-ck-jar</id>
+                <phase>validate</phase>
+                <goals>
+                  <goal>copy</goal>
+                </goals>
+                <configuration>
+                  <artifactItems>
+                    <artifactItem>
+                      <groupId>com.github.mauricioaniche</groupId>
+                      <artifactId>ck</artifactId>
+                      <version>${ck.version}</version>
+                      <classifier>jar-with-dependencies</classifier>
+                      <destFileName>ck.jar</destFileName>
+                    </artifactItem>
+                  </artifactItems>
+                  <outputDirectory>${project.build.directory}/ck-tool</outputDirectory>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <version>3.3.0</version>
+            <executions>
+              <execution>
+                <id>run-ck-analysis</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>exec</goal>
+                </goals>
+                <configuration>
+                  <executable>java</executable>
+                  <arguments>
+                    <argument>-jar</argument>
+                    <argument>${project.build.directory}/ck-tool/ck.jar</argument>
+                    <argument>${ck.source.dir}</argument>
+                    <argument>false</argument>
+                    <argument>0</argument>
+                    <argument>false</argument>
+                    <argument>${ck.output.dir}</argument>
+                  </arguments>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>
