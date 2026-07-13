@@ -11,7 +11,8 @@ $OutDir = Join-Path $Root "ck-output"
 # CK concatenates outputDir + filename. Use forward-slash + trailing '/' so
 # (1) Windows path separators exist and (2) PowerShell does not escape a trailing \" quote.
 $OutDirArg = (($OutDir -replace '\\', '/') + '/')
-$RootArg = ($Root -replace '\\', '/')
+$SourceDir = Join-Path $Root "src\main\java"
+$RootArg = ($SourceDir -replace '\\', '/')
 $JarName = "ck-$CkVersion-jar-with-dependencies.jar"
 $JarPath = Join-Path $ToolsDir $JarName
 $JarUrl = "https://repo1.maven.org/maven2/com/github/mauricioaniche/ck/$CkVersion/ck-$CkVersion-jar-with-dependencies.jar"
@@ -27,7 +28,7 @@ if (-not (Test-Path $JarPath)) {
 }
 
 # Args: <project dir> <use jars> <max files per partition> <variables/fields?> <output dir>
-Write-Host "Running CK against: $RootArg"
+Write-Host "Running CK against: $RootArg (main sources only)"
 Write-Host "Writing CSV to:     $OutDirArg"
 & java -jar $JarPath $RootArg false 0 false $OutDirArg
 

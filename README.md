@@ -27,13 +27,27 @@ CK does not emit six separate CSV columns for the table above. It computes **McC
 ## Project layout
 
 ```
-src/main/java/com/ck/demo/metrics/   # one class per metric row
+src/main/java/com/ck/demo/metrics/   # one class per metric row (rich decision logic)
 src/test/java/com/ck/demo/metrics/   # decision / condition / combinatorial tests
-scripts/run-ck.ps1                   # download CK JAR + analyze this repo
-ck-output/                           # CSV results after running the script
+ck_metrics/                          # derives 6 metric scores from CK CSV output
+scripts/run-ck.ps1                   # download CK JAR + analyze src/main/java only
+scripts/run_ck_metrics.bat           # full metric pipeline (CK + score derivation)
+run.bat                              # one-click metric verification
+ck-output/                           # CSV results from run-ck.ps1
+reports/                             # ck_metrics.json after run_ck_metrics.bat
+ck/0/ck_metrics.json                 # platform gate artifact
 ```
 
-## Run CK (no Maven required)
+## Run full metric pipeline (recommended)
+
+```powershell
+cd "c:\JAVA TOOL\CK"
+.\run.bat
+```
+
+Expect `all_metrics_100 = true` and all six metrics at **100**.
+
+## Run CK only (no Maven / Python required)
 
 ```powershell
 cd "c:\JAVA TOOL\CK"

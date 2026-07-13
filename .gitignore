@@ -1,6 +1,8 @@
 target/
 tools/
+.tools/
 ck-output/
+reports/
 .idea/
 *.iml
 *.class
